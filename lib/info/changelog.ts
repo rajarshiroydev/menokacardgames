@@ -27,6 +27,20 @@ export const CHANGE_TAG_LABELS: Record<ChangeTag, string> = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "2026-12-31",
+    title: "Sign-in fixes",
+    items: [
+      {
+        tag: "fixed",
+        text: "Email sign-in codes work again, for new accounts and existing ones.",
+      },
+      {
+        tag: "fixed",
+        text: "If a Google sign-in is cancelled or fails, the sign-in page tells you again, and points you to an email code when that will get you in.",
+      },
+    ],
+  },
+  {
     date: "2026-11-14",
     title: "Early access, and sign in with Google",
     items: [

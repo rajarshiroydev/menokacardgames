@@ -5,6 +5,7 @@ import { BrandMark } from "@/components/brand-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { DELETION_GRACE_PERIOD_DAYS } from "@/lib/accounts/lifecycle";
 import { getHostSession } from "@/lib/auth/server";
+import { signInErrorMessage } from "@/lib/auth/sign-in-error";
 import { APP_NAME } from "@/lib/brand";
 import { isInviteToken, invitePath } from "@/lib/friends/invites";
 import { testbedMode } from "@/lib/testbed/server";
@@ -36,7 +37,7 @@ export default async function SignInPage({
   // Back from a sign-in that didn't finish: Google cancelled or failed
   // (`GOOGLE`), or an old email sign-in link (links were replaced by codes
   // on 2026-11-14).
-  const signInFailed = typeof params.error === "string";
+  const signInError = signInErrorMessage(params.error);
   const showGoogle = googleSignInEnabled();
 
   return (
@@ -54,9 +55,9 @@ export default async function SignInPage({
             it; after that, everything is permanently deleted.
           </p>
         ) : null}
-        {signInFailed ? (
+        {signInError ? (
           <p className="auth-error" role="alert">
-            Sign-in didn&apos;t finish. Please try again.
+            {signInError}
           </p>
         ) : null}
         {showGoogle ? (
